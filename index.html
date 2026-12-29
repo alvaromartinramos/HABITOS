@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- ESTRUCTURA de la app: aquí se colocan las "habitaciones" de la página. -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Hábitos</title>
+
+  <!-- Color de la barra superior del móvil -->
+  <meta name="theme-color" content="#4f46e5">
+
+  <!-- La "ficha de identidad" que permite instalar la app -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- La decoración -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mis Hábitos</h1>
+    <p id="fecha-hoy"></p>
+  </header>
+
+  <main>
+    <!-- Formulario para añadir un hábito nuevo -->
+    <form id="formulario">
+      <input id="nuevo-habito" type="text" placeholder="Ej: Beber agua" maxlength="40" autocomplete="off" required>
+      <button type="submit">Añadir</button>
+    </form>
+
+    <!-- Aquí aparecerá la lista de hábitos (la rellena app.js) -->
+    <ul id="lista"></ul>
+
+    <!-- Mensaje que se muestra cuando todavía no hay hábitos -->
+    <p id="vacio">Aún no tienes hábitos. ¡Añade el primero arriba! ☝️</p>
+  </main>
+
+  <!-- El "cerebro" de la app -->
+  <script src="app.js"></script>
+</body>
+</html>

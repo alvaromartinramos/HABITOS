@@ -1,0 +1,155 @@
+/* DECORACIÓN de la app: colores, tamaños y espacios. */
+
+/* Colores principales. Cámbialos aquí y cambiará toda la app. */
+:root {
+  --principal: #4f46e5;   /* morado azulado */
+  --hecho: #16a34a;       /* verde */
+  --fondo: #f3f4f6;       /* gris muy claro */
+  --tarjeta: #ffffff;     /* blanco */
+  --texto: #1f2937;       /* gris oscuro */
+  --suave: #6b7280;       /* gris medio */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Cabecera de color con el título */
+header {
+  background: var(--principal);
+  color: white;
+  padding: 24px 16px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+#fecha-hoy {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+
+/* Pone en mayúscula solo la primera letra: "Lunes, 28 de diciembre" */
+#fecha-hoy::first-letter {
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Casilla de texto + botón "Añadir" */
+#formulario {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#formulario input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+}
+
+#formulario input:focus {
+  outline: none;
+  border-color: var(--principal);
+}
+
+button {
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#formulario button {
+  padding: 12px 16px;
+  background: var(--principal);
+  color: white;
+  font-weight: bold;
+}
+
+/* Lista de hábitos */
+#lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cada hábito es una "tarjeta" */
+.habito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--tarjeta);
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nombre {
+  margin: 0;
+  font-weight: bold;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.racha {
+  margin: 2px 0 0;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* Botón redondo para marcar el día */
+.marcar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--hecho);
+  background: white;
+  color: var(--hecho);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* Cuando ya está marcado hoy, se rellena de verde */
+.marcar.hecho {
+  background: var(--hecho);
+  color: white;
+}
+
+/* Botón pequeño de borrar */
+.borrar {
+  background: none;
+  color: var(--suave);
+  font-size: 1.2rem;
+  padding: 8px;
+}
+
+#vacio {
+  text-align: center;
+  color: var(--suave);
+  margin-top: 32px;
+}
